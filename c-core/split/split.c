@@ -14,7 +14,7 @@ int	is_separator(char c, char *charset)
 	return (0);
 }
 
-int	ft_strlen_sep(char *str, char *charset)
+int	ft_strlen(char *str, char *charset)
 {
 	int	i;
 
@@ -24,7 +24,7 @@ int	ft_strlen_sep(char *str, char *charset)
 	return (i);
 }
 
-int	count_words(char *str, char *charset)
+int	count_word(char *str, char *charset)
 {
 	int	count;
 	int	i;
@@ -36,11 +36,9 @@ int	count_words(char *str, char *charset)
 		while (str[i] != '\0' && is_separator(str[i], charset))
 			i++;
 		if (str[i] != '\0')
-		{
 			count++;
-			while (str[i] != '\0' && !is_separator(str[i], charset))
-				i++;
-		}
+		while (str[i] != '\0' && !is_separator(str[i], charset))
+			i++;
 	}
 	return (count);
 }
@@ -72,19 +70,20 @@ char	**split(char *str, char *charset)
 
 	i = 0;
 	j = 0;
-	strings = (char **)malloc(sizeof(char *) * (count_words(str, charset) + 1));
+	strings = (char **)malloc(sizeof(char *) * (count_word(str, charset) + 1));
 	if (!strings)
 		return (NULL);
 	while (str[i] != '\0')
 	{
 		while (str[i] != '\0' && is_separator(str[i], charset))
 			i++;
-		word_len = ft_strlen_sep(&str[i], charset);
-		if (word_len > 0)
-		{
-			strings[j] = add_word(&str[i], word_len);
-			j++;
-		}
+		if (str[i] == '\0')
+			break;
+		word_len = ft_strlen(&str[i], charset);
+		strings[j] = add_word(&str[i], word_len);
+		if (!strings[j])
+			return (NULL);
+		j++;
 		i += word_len;
 	}
 	strings[j] = NULL;
